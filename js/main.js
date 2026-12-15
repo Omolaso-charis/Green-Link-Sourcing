@@ -1,4 +1,5 @@
-const WHATSAPP_URL = 'https://wa.me/234XXXXXXXXXX';
+const CONTACT_EMAIL = 'greenlinksourcingng@gmail.com';
+const INSTAGRAM_DM_URL = 'https://ig.me/m/greenlink_sourcing';
 
 const FAQ_ITEMS = [
   {
@@ -43,7 +44,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How quickly do you respond?',
-    a: 'Within two working days, Lagos time. Message us on WhatsApp for faster questions.'
+    a: 'Within two working days, Lagos time.'
   },
   {
     q: 'Do I need an account?',
@@ -118,19 +119,23 @@ document.addEventListener('DOMContentLoaded', () => {
         refEl.textContent = reference;
         confirmation.hidden = false;
         confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        document.dispatchEvent(new CustomEvent('quote-submitted', { detail: { reference, email: data.get('email'), product: data.get('product'), service: data.get('service') } }));
       } catch (err) {
-        status.textContent = 'Sorry, we could not send your request. Please try again or WhatsApp us.';
+        status.textContent = 'Sorry, we could not send your request. Please try again, message us on Instagram (@greenlink_sourcing) or email ' + CONTACT_EMAIL + '.';
         status.classList.add('error');
       }
     });
   }
 
+  setUpContactMenu();
+
+  // Keep the footer year current
+  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
+
   buildChatWidget();
 });
 
 const CHAT_FAQ_URL = '/data/chat-faq.json';
-const CHAT_DEFAULT_FALLBACK = 'I can only answer questions about our services, minimum orders, payment, delivery and accounts. For prices, timelines or anything else, please request a quote or WhatsApp us.';
+const CHAT_DEFAULT_FALLBACK = 'I can only answer questions about our services, minimum orders, payment, delivery and accounts. For prices, timelines or anything else, please request a quote or message us on Instagram.';
 
 // Returns the answer for the first FAQ entry whose keyword appears as a whole word, or null.
 function answerFromFaq(question, faq) {
@@ -170,7 +175,7 @@ function buildChatWidget() {
       <input type="text" placeholder="Ask about sourcing..." maxlength="500" required aria-label="Your question">
       <button type="submit">Send</button>
     </form>
-    <a class="chat-whatsapp" href="${WHATSAPP_URL}" target="_blank" rel="noopener">Prefer a person? Chat on WhatsApp</a>`;
+    <a class="chat-whatsapp" href="${INSTAGRAM_DM_URL}" target="_blank" rel="noopener">Prefer a person? Message us on Instagram</a>`;
 
   document.body.append(toggle, panel);
 
@@ -192,8 +197,10 @@ function buildChatWidget() {
     if (linkUrl) {
       const link = document.createElement('a');
       link.href = linkUrl;
-      link.target = '_blank';
-      link.rel = 'noopener';
+      if (/^https?:/.test(linkUrl)) {
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
       link.textContent = ' ' + (linkLabel || 'Open link');
       div.appendChild(link);
     }
@@ -226,8 +233,16 @@ function buildChatWidget() {
       addMessage(answer, 'bot');
     } else {
       const fallback = (faq && faq.fallback) || CHAT_DEFAULT_FALLBACK;
-      addMessage(fallback, 'bot', WHATSAPP_URL, 'WhatsApp us');
+      addMessage(fallback, 'bot', INSTAGRAM_DM_URL, 'Message us on Instagram');
     }
     input.focus();
+  });
+}
+
+// Header contact menu: close it when the visitor clicks elsewhere or presses Escape.
+function setUpContactMenu() {
+  document.querySelectorAll('.contact-menu').forEach(menu => {
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
   });
 }

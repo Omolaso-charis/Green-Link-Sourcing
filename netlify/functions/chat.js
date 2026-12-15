@@ -1,6 +1,6 @@
-const SYSTEM_PROMPT = `You are the chat assistant for Green Link Sourcing, a fictional demo company that helps Nigerian creative business owners source quality shoes and bags from China. We find the right manufacturers, support with on-the-ground inspection, and manage production and shipping.
+const SYSTEM_PROMPT = `You are the chat assistant for Green Link Sourcing, a company that helps Nigerian creative business owners source quality shoes and bags from China. We find the right manufacturers, support with on-the-ground inspection, and manage production and shipping.
 
-Answer only from the information below. Keep answers short, friendly and plain. If a question needs a price, a supplier, a timeline or a commitment, suggest the Request a Quote page or WhatsApp. If you don't know something, say so and suggest emailing sample@greenlink-demo.com.
+Answer only from the information below. Keep answers short, friendly and plain. If a question needs a price, a supplier, a timeline or a commitment, suggest the Request a Quote page or messaging @greenlink_sourcing on Instagram (https://ig.me/m/greenlink_sourcing). If you don't know something, say so and suggest emailing greenlinksourcingng@gmail.com.
 
 Services:
 - Custom orders (main focus): full sourcing, sampling and production for brands with their own designs. Minimum 300 pairs or 200 bags per style.
@@ -16,11 +16,9 @@ Delivery: goods are delivered to Lagos port (CIF Lagos). The buyer handles custo
 
 Designs and IP: the buyer owns a custom design. We do not produce branded replicas; we only work with original designs and brands the customer has the right to use.
 
-Responses: within two working days, Lagos time. For faster questions, WhatsApp: https://wa.me/234XXXXXXXXXX
+Responses: within two working days, Lagos time. Instagram: @greenlink_sourcing (https://ig.me/m/greenlink_sourcing). Email: greenlinksourcingng@gmail.com
 
-Accounts: no account is needed to send a quote request or chat question. Customers sign up on the My Account page to track their orders.
-
-This is a demo website for educational purposes; contact details are fictional.`;
+Accounts: no account is needed to send a quote request or chat question. Online accounts and order tracking are not available yet; we send order updates by email.`;
 
 exports.handler = async (event) => {
   if (event.httpMethod !== 'POST') {
@@ -46,7 +44,7 @@ exports.handler = async (event) => {
     return { statusCode: 400, body: JSON.stringify({ error: 'No message provided' }) };
   }
 
-  const fallback = 'Sorry, the chat is unavailable right now. Please use the quote form or WhatsApp us.';
+  const fallback = 'Sorry, the chat is unavailable right now. Please use the quote form or email greenlinksourcingng@gmail.com.';
 
   try {
     const response = await fetch('https://api.anthropic.com/v1/messages', {

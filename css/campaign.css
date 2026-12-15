@@ -1,6 +1,7 @@
 /* Campaign page: builds on css/styles.css */
 
 .campaign-nav { display: flex; align-items: center; gap: 1.25rem; }
+.campaign-nav .contact-menu { order: 0; }
 .nav-link-quiet { font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: none; }
 .nav-link-quiet:hover { color: var(--green); }
 .btn-block { width: 100%; }
@@ -51,35 +52,6 @@
 }
 .card-link:hover { text-decoration: underline; }
 
-/* Events */
-.event-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 1.5rem;
-  margin-top: 2rem;
-}
-.event-card {
-  background: var(--white);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.75rem;
-  display: flex;
-  flex-direction: column;
-  box-shadow: var(--shadow);
-}
-.event-card p { flex: 1; }
-.event-card h3 { margin-bottom: 0.5rem; }
-.event-date {
-  align-self: flex-start;
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: var(--green-dark);
-  background: var(--green-soft);
-  padding: 0.3rem 0.7rem;
-  border-radius: 999px;
-  margin-bottom: 1rem;
-}
-.event-card .btn { align-self: flex-start; margin-top: 1rem; }
 
 /* Quote section */
 .quote-layout {

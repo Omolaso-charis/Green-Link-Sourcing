@@ -77,11 +77,13 @@ p { color: var(--muted); margin: 0 0 1rem; }
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 1rem;
   padding: 0.9rem 0;
   position: relative;
 }
 .logo {
   display: flex;
+  margin-right: auto;
   align-items: center;
   gap: 0.6rem;
   text-decoration: none;
@@ -407,7 +409,7 @@ p { color: var(--muted); margin: 0 0 1rem; }
   gap: 2.5rem;
 }
 .footer-links { display: flex; flex-direction: column; gap: 0.45rem; }
-.demo-note {
+.footer-bottom {
   border-top: 1px solid #2F3F36;
   margin-top: 2.5rem;
   padding-top: 1rem;
@@ -419,7 +421,8 @@ p { color: var(--muted); margin: 0 0 1rem; }
 /* Chat widget */
 .chat-toggle {
   position: fixed;
-  bottom: 1.25rem;
+  /* Sits above the Netlify badge in the bottom corner */
+  bottom: 4.5rem;
   right: 1.25rem;
   background: var(--green);
   color: var(--white);
@@ -435,10 +438,10 @@ p { color: var(--muted); margin: 0 0 1rem; }
 .chat-toggle:hover { background: var(--green-dark); }
 .chat-panel {
   position: fixed;
-  bottom: 5.25rem;
+  bottom: 8.5rem;
   right: 1.25rem;
   width: min(370px, calc(100vw - 2.5rem));
-  height: min(480px, calc(100dvh - 8rem));
+  height: min(480px, calc(100dvh - 11rem));
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 16px;
@@ -557,125 +560,64 @@ p { color: var(--muted); margin: 0 0 1rem; }
   .terms-grid { grid-template-columns: 1fr; }
 }
 
-/* Account and navigation additions */
-.nav-account { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 0.95rem; }
-.nav-account:hover { color: var(--green); }
-.demo-banner {
-  background: #FEF3C7;
-  border: 1px solid #FCD34D;
-  border-radius: var(--radius);
-  padding: 0.9rem 1.2rem;
-  margin-bottom: 1.5rem;
-}
-.demo-banner p { color: #78350F; margin: 0; font-size: 0.92rem; }
-.tabs {
-  display: inline-flex;
-  gap: 0.25rem;
-  background: var(--cream);
+.faq-teaser { border-top: 1px solid var(--line); }
+
+/* Long-form text pages (privacy policy) */
+.prose { padding-top: 1rem; }
+.prose h2 { font-size: 1.35rem; margin-top: 2.25rem; }
+.prose h2:first-child { margin-top: 0; }
+.prose ul { color: var(--muted); margin: 0 0 1rem; padding-left: 1.25rem; }
+.prose li { margin-bottom: 0.35rem; }
+.prose a { color: var(--green-dark); font-weight: 600; }
+
+/* Header contact menu */
+.main-nav { order: 2; }
+.contact-menu { position: relative; order: 3; }
+.contact-menu summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  height: 40px;
+  padding: 0 0.85rem;
   border: 1px solid var(--line);
   border-radius: 999px;
-  padding: 4px;
-  margin-bottom: 1.75rem;
-}
-.tab {
-  background: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 0.55rem 1.3rem;
-  font: inherit;
-  font-weight: 700;
-  color: var(--muted);
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
   cursor: pointer;
+  user-select: none;
 }
-.tab[aria-selected="true"] { background: var(--green); color: var(--white); }
-.form-message { color: #B42318; font-weight: 600; min-height: 1.4rem; margin-top: 0.75rem; }
-.dash-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 1rem;
-  flex-wrap: wrap;
-  margin-bottom: 2rem;
-}
-.dash-head p { margin-bottom: 0; }
-.dash-actions { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-.account-grid {
-  display: grid;
-  grid-template-columns: 1.4fr 1fr;
-  gap: 1.5rem;
-  align-items: start;
-}
-.panel {
+.contact-menu summary::-webkit-details-marker { display: none; }
+.contact-menu summary:hover,
+.contact-menu[open] summary { color: var(--green); border-color: var(--green); }
+.contact-menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  min-width: 230px;
   background: var(--white);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 1.75rem;
-  box-shadow: var(--shadow);
+  border-radius: 12px;
+  box-shadow: 0 16px 40px rgba(20, 35, 26, 0.18);
+  padding: 0.4rem;
+  z-index: 70;
 }
-.panel-head {
+.contact-menu-panel a {
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  gap: 1rem;
-  margin-bottom: 0.75rem;
+  gap: 0.6rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
 }
-.badge-demo {
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  background: #FEF3C7;
-  color: #78350F;
-  padding: 0.2rem 0.6rem;
-  border-radius: 999px;
-}
-.timeline { list-style: none; margin: 1.25rem 0 0; padding: 0; }
-.timeline li {
-  position: relative;
-  padding: 0 0 1.25rem 2rem;
-  color: var(--muted);
-}
-.timeline li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.3rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--line);
-}
-.timeline li::after {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 1.2rem;
-  bottom: 0;
-  width: 2px;
-  background: var(--line);
-}
-.timeline li:last-child { padding-bottom: 0; }
-.timeline li:last-child::after { display: none; }
-.timeline li.done { color: var(--ink); }
-.timeline li.done::before,
-.timeline li.done::after { background: var(--green); }
-.timeline li.current { color: var(--ink); font-weight: 700; }
-.timeline li.current::before {
-  background: var(--amber);
-  box-shadow: 0 0 0 4px rgba(232, 163, 61, 0.25);
-}
-.quote-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.75rem; }
-.quote-list li {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  padding: 0.9rem 1rem;
-  background: var(--cream);
-  color: var(--muted);
-  font-size: 0.92rem;
-}
-.quote-list strong { display: block; color: var(--ink); margin-bottom: 0.15rem; }
-.empty { color: var(--muted); font-size: 0.95rem; }
-.faq-teaser { border-top: 1px solid var(--line); }
+.contact-menu-panel a:hover { background: var(--cream); color: var(--green-dark); }
+.contact-menu-panel svg { color: var(--green); flex-shrink: 0; }
+.nav-toggle { order: 4; }
 @media (max-width: 860px) {
-  .account-grid { grid-template-columns: 1fr; }
+  .contact-menu summary { width: 40px; padding: 0; justify-content: center; }
+  .contact-menu-label { display: none; }
 }

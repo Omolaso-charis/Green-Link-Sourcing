@@ -51,7 +51,7 @@
         "samples",
         "prototype"
       ],
-      "answer": "Samples and prototypes are available. Fee and credit terms are shared on request. Please request a quote or WhatsApp us for details."
+      "answer": "Samples and prototypes are available. Fee and credit terms are shared on request. Please request a quote or message us on Instagram for details."
     },
     {
       "keywords": [
@@ -74,7 +74,7 @@
         "login",
         "track"
       ],
-      "answer": "No account is needed to send a quote request or ask a question. Sign up on the My Account page to track your orders."
+      "answer": "No account is needed to send a quote request or ask a question. We send order updates by email."
     },
     {
       "keywords": [
@@ -82,17 +82,19 @@
         "reply",
         "respond"
       ],
-      "answer": "We reply within two working days, Lagos time. For faster questions, WhatsApp us."
+      "answer": "We reply within two working days, Lagos time. You can also message @greenlink_sourcing on Instagram or email greenlinksourcingng@gmail.com."
     },
     {
       "keywords": [
         "contact",
         "email",
         "whatsapp",
-        "phone"
+        "phone",
+        "instagram",
+        "social"
       ],
-      "answer": "Email sample@greenlink-demo.com or WhatsApp us. For a price or timeline, please request a quote."
+      "answer": "Message @greenlink_sourcing on Instagram or email greenlinksourcingng@gmail.com. For a price or timeline, please request a quote."
     }
   ],
-  "fallback": "I can only answer questions about our services, minimum orders, payment, delivery and accounts. For prices, timelines or anything else, please request a quote or WhatsApp us."
+  "fallback": "I can only answer questions about our services, minimum orders, payment, delivery and accounts. For prices, timelines or anything else, please request a quote or message @greenlink_sourcing on Instagram."
 }

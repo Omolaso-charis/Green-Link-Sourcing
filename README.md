@@ -2,15 +2,12 @@
 
 Static site (HTML, CSS, JavaScript) with a Netlify Function for the chatbot and Netlify Forms for quote requests.
 
-## Before you publish: replace these placeholders
+## Contact details
 
-| Placeholder | Where | Replace with |
-|---|---|---|
-| `234XXXXXXXXXX` | All pages, `js/main.js`, `netlify/functions/chat.js` | Your WhatsApp number in international format, no spaces or `+` (for example `2348012345678`) |
-| `sample@greenlink-demo.com` | All pages, `netlify/functions/chat.js` | Your real enquiry email, or keep the demo address |
-| Office address | Footer on all pages | Your real office address, or keep the sample |
+- Email: greenlinksourcingng@gmail.com
+- Instagram: @greenlink_sourcing (https://www.instagram.com/greenlink_sourcing/)
 
-Search the project for `234XXXXXXXXXX` to find every WhatsApp link.
+These appear in the footer of every page, the call-to-action buttons, `js/main.js` (`CONTACT_EMAIL`), `data/chat-faq.json` and `netlify/functions/chat.js`. Search the project for the email address to change them all.
 
 ## Deploy
 
@@ -20,23 +17,20 @@ Search the project for `234XXXXXXXXXX` to find every WhatsApp link.
 4. In **Forms**, add an email notification for the `quote` form.
 5. Optional: set up an auto-reply for form submissions that confirms the two-working-day response time.
 
-## Buyer account (prototype)
+## Privacy policy
 
-- `account.html` and `js/account.js` show sign-up, log-in, a quote history and an example order tracker.
-- Sign-in is simulated and details stay in the browser (localStorage). No password is collected.
-- Before launch, replace this with a secure sign-in service (for example, Supabase Auth) and store orders in a database.
+- `privacy.html` covers the quote forms, campaign tracking, Netlify and Google. Update it if you add new tools, such as analytics or sign-in.
 
 ## Campaign page
 
 - `campaign.html` is the page for social media posts. Its styles are in `css/campaign.css`, and its scripts are in `js/campaign.js`.
 - Share it with campaign tags, for example `https://greenlinksourcing.netlify.app/campaign.html?utm_source=instagram&utm_campaign=lagos-qa`. The form records the source, medium and campaign, so you can see which post brought each lead.
 - Enable form notifications for the `campaign-quote` form in Netlify, separate from the `quote` form.
-- Replace `234XXXXXXXXXX` in `campaign.html` and `js/campaign.js` as well.
 
 ## Not in this MVP (planned)
 
-- Live customer accounts with passwords and email verification
-- Real order tracking, linked to your order records
+- Customer sign-in and order tracking (planned with Supabase Auth and a database)
+- WhatsApp contact
 - Product gallery
 - Sample upload for shoes and bags
 - Shared header and footer templates

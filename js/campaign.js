@@ -1,12 +1,6 @@
-// Campaign page behaviour: WhatsApp links, campaign tracking, event preselection and quote submission.
+// Campaign page behaviour: campaign tracking, service preselection and quote submission.
 
-const CAMPAIGN_WHATSAPP_NUMBER = '234XXXXXXXXXX';
-const CAMPAIGN_WHATSAPP_TEXT = "Hello Green Link, I'd like to know more about sourcing shoes or bags.";
 const REFERENCE_PREFIX = 'CG-';
-
-function whatsappLink(text) {
-  return `https://wa.me/${CAMPAIGN_WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
-}
 
 function sourceFromVisit() {
   const params = new URLSearchParams(window.location.search);
@@ -24,10 +18,14 @@ function sourceFromVisit() {
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-  // Pre-filled WhatsApp messages
-  document.querySelectorAll('a[href^="https://wa.me/"]').forEach(link => {
-    link.setAttribute('href', whatsappLink(CAMPAIGN_WHATSAPP_TEXT));
+  // Header contact menu: close it on an outside click or Escape
+  document.querySelectorAll('.contact-menu').forEach(menu => {
+    document.addEventListener('click', (e) => { if (!menu.contains(e.target)) menu.open = false; });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menu.open = false; });
   });
+
+  // Keep the footer year current
+  document.querySelectorAll('[data-year]').forEach(el => { el.textContent = new Date().getFullYear(); });
 
   const form = document.getElementById('campaign-form');
   if (!form) return;
@@ -39,15 +37,10 @@ document.addEventListener('DOMContentLoaded', () => {
     if (field) field.value = visit[name];
   });
 
-  // "Request this option" and "Register interest" buttons preselect the matching choice
+  // "Request this option" buttons preselect the matching choice
   document.querySelectorAll('[data-service]').forEach(link => {
     link.addEventListener('click', () => {
       form.elements.namedItem('service').value = link.dataset.service;
-    });
-  });
-  document.querySelectorAll('[data-event]').forEach(link => {
-    link.addEventListener('click', () => {
-      form.elements.namedItem('event').value = link.dataset.event;
     });
   });
 
@@ -88,7 +81,7 @@ document.addEventListener('DOMContentLoaded', () => {
       confirmation.scrollIntoView({ behavior: 'smooth', block: 'center' });
       status.textContent = '';
     } catch (err) {
-      status.textContent = 'Sorry, we could not send your request. Please try again or message us on WhatsApp.';
+      status.textContent = 'Sorry, we could not send your request. Please try again, message us on Instagram (@greenlink_sourcing) or email greenlinksourcingng@gmail.com.';
       status.classList.add('error');
       submitBtn.disabled = false;
     }
