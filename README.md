@@ -19,6 +19,7 @@ These appear in the footer of every page, the call-to-action buttons, `js/main.j
 
 ## Privacy policy
 
+- `payment-delivery.html` holds the payment and delivery terms. The home and campaign pages show a short summary, so update those too if terms change.
 - `privacy.html` covers the quote forms, campaign tracking, Netlify and Google. Update it if you add new tools, such as analytics or sign-in.
 
 ## Campaign page

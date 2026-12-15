@@ -1,5 +1,5 @@
 const CONTACT_EMAIL = 'greenlinksourcingng@gmail.com';
-const INSTAGRAM_DM_URL = 'https://ig.me/m/greenlink_sourcing';
+const INSTAGRAM_URL = 'https://www.instagram.com/greenlink_sourcing/';
 
 const FAQ_ITEMS = [
   {
@@ -24,7 +24,7 @@ const FAQ_ITEMS = [
   },
   {
     q: 'How is delivery handled?',
-    a: 'Goods are delivered to Lagos port (CIF Lagos). You handle customs clearance and pay duties and levies. Door delivery in Lagos is a paid option. We deliver to Lagos only for now.'
+    a: 'Goods are delivered to Lagos port (CIF Lagos). You handle customs clearance and pay duties and levies. Door delivery anywhere in Nigeria is available as a paid option, and we include the cost in your quote. We deliver nationwide.'
   },
   {
     q: 'What are the payment terms?',
@@ -175,7 +175,7 @@ function buildChatWidget() {
       <input type="text" placeholder="Ask about sourcing..." maxlength="500" required aria-label="Your question">
       <button type="submit">Send</button>
     </form>
-    <a class="chat-whatsapp" href="${INSTAGRAM_DM_URL}" target="_blank" rel="noopener">Prefer a person? Message us on Instagram</a>`;
+    <a class="chat-whatsapp" href="${INSTAGRAM_URL}" target="_blank" rel="noopener">Prefer a person? Message us on Instagram</a>`;
 
   document.body.append(toggle, panel);
 
@@ -208,7 +208,7 @@ function buildChatWidget() {
     messagesEl.scrollTop = messagesEl.scrollHeight;
   }
 
-  addMessage('Hi! I can answer questions about shoes and bags sourcing, minimum orders, payment, and delivery to Lagos. For a quote, use the Request a Quote page.', 'bot');
+  addMessage('Hi! I can answer questions about shoes and bags sourcing, minimum orders, payment, and delivery across Nigeria. For a quote, use the Request a Quote page.', 'bot');
 
   function setOpen(open) {
     panel.hidden = !open;
@@ -233,7 +233,7 @@ function buildChatWidget() {
       addMessage(answer, 'bot');
     } else {
       const fallback = (faq && faq.fallback) || CHAT_DEFAULT_FALLBACK;
-      addMessage(fallback, 'bot', INSTAGRAM_DM_URL, 'Message us on Instagram');
+      addMessage(fallback, 'bot', INSTAGRAM_URL, 'Message us on Instagram');
     }
     input.focus();
   });
